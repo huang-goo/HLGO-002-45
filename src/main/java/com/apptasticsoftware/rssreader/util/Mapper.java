@@ -63,7 +63,7 @@ public final class Mapper {
     private static <T> void mapNumber(String text, Consumer<T> func, Function<String, T> convert) {
         if (isNotNullOrEmpty(text)) {
             try {
-                func.accept(convert.apply(text));
+                func.accept(convert.apply(text.trim()));
             } catch (NumberFormatException e) {
                 if (LOGGER.isLoggable(Level.WARNING)) {
                     LOGGER.log(Level.WARNING, () -> String.format("Failed to convert %s. Message: %s", text, e.getMessage()));
